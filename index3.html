@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>olens</title>
+    <link rel="stylesheet" href="css/index5.css">
+
+    <script>
+        window.onload = () => {
+            const menuItems = document.querySelectorAll('.header .menu li');
+            const navOpen = document.querySelector('.nav_open');
+            let isOverNav = false; // 현재 nav_open 위에 있는지 여부
+
+            // 메뉴 hover 시 열림
+            menuItems.forEach((item) => {
+                item.addEventListener('mouseenter', () => {
+                    navOpen.style.display = 'flex';
+                });
+                item.addEventListener('mouseleave', (e) => {
+                    // nav_open 영역으로 들어가지 않았다면 닫기
+                    if (!isOverNav) {
+                        navOpen.style.display = 'none';
+                    }
+                });
+            });
+
+            // nav_open 위에 있을 때 유지
+            navOpen.addEventListener('mouseenter', () => {
+                isOverNav = true;
+                navOpen.style.display = 'flex';
+            });
+
+            // nav_open 영역 벗어나면 닫기
+            navOpen.addEventListener('mouseleave', () => {
+                isOverNav = false;
+                navOpen.style.display = 'none';
+            });
+        };//window.onload end
+    </script><!-- script end -->
+</head>
+
+<body>
+    <div id="wrap">
+        <header class="header">
+            <div class="inner">
+                <h1 class="logo">
+                    <a href="#">OLENS</a>
+                </h1><!-- .logo end -->
+
+                <nav class="nav">
+
+                    <ul class="menu">
+                        <li><a href="#">PRODUCT</a></li>
+                        <li><a href="#">EVENT</a></li>
+                        <li><a href="#">SERVICE</a></li>
+                        <li><a href="#">PLACE</a></li>
+                        <li><a href="#">ABOUT'O'</a></li>
+                    </ul><!-- .menu end -->
+
+                    <div class="nav_open">
+
+                        <div class="title">
+                            <h2>PRODUCT</h2>
+                            <a href="#">
+                                <ul>
+                                    <li>NEW</li>
+                                    <li><img src="img2/menu_right.svg" alt="화살표"></li>
+                                </ul>
+                            </a>
+                        </div><!-- .title end -->
+                        <ul class="gnb">
+                            <li>
+                                <a href="#" class="depth-01">전체</a>
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">베스트</a>
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">주기별</a>
+                                <ul class="depth-02">
+                                    <li><a href="#">DAY</a></li>
+                                    <li><a href="#">WEEK</a></li>
+                                    <li><a href="#">MONTH</a></li>
+                                    <li><a href="#">장기착용</a></li>
+                                </ul><!-- .depth-02 end -->
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">직경별</a>
+                                <ul class="depth-02">
+                                    <li><a href="#">S(11.6 - 12.6)</a></li>
+                                    <li><a href="#">M(12.6 - 13.4)</a></li>
+                                    <li><a href="#">L(13.5 -)</a></li>
+                                </ul><!-- .depth-02 end -->
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">컬러별</a>
+                                <ul class="depth-02">
+                                    <li><a href="#">초코&브라운</a></li>
+                                    <li><a href="#">블랙&그레이</a></li>
+                                    <li><a href="#">그린&올리브</a></li>
+                                    <li><a href="#">핑크&바이올렛</a></li>
+                                    <li><a href="#">기타</a></li>
+                                </ul><!-- .depth-02 end -->
+                            </li>
+                        </ul><!-- .gnb end -->
+                        <ul class="gnb">
+                            <li>
+                                <a href="#" class="depth-01">시리즈별</a>
+                                <ul class="depth-02">
+                                    <li><a href="#">비비링</a></li>
+                                    <li><a href="#">글로이</a></li>
+                                    <li><a href="#">리얼링</a></li>
+                                    <li><a href="#">스칸디</a></li>
+                                    <li><a href="#">미스티</a></li>
+                                    <li><a href="#">프렌치 샤인</a></li>
+                                    <li><a href="#">샤인터치</a></li>
+                                    <li><a href="#">무드나잇</a></li>
+                                    <li><a href="#">스페니쉬</a></li>
+                                    <li><a href="#">리얼리쉬</a></li>
+                                    <li><a href="#">기타</a></li>
+                                </ul><!-- .depth-02 end -->
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">디자인별</a>
+                                <ul class="depth-02">
+                                    <li><a href="#">써클라인</a></li>
+                                    <li><a href="#">하이라이트 패턴</a></li>
+                                    <li><a href="#">더블 패턴</a></li>
+                                    <li><a href="#">홍채 패턴</a></li>
+                                    <li><a href="#">컬러 블렌딩</a></li>
+                                    <li><a href="#">투톤 블렌딩</a></li>
+                                </ul><!-- .depth-02 end -->
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">코스프레</a>
+                                <ul class="depth-02">
+                                    <li><a href="#">뱀파이어</a></li>
+                                    <li><a href="#">데몬</a></li>
+                                    <li><a href="#">스칼렛</a></li>
+                                </ul><!-- .depth-02 end -->
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">난시&투명</a>
+                            </li>
+                            <li>
+                                <a href="#" class="depth-01">관리용품</a>
+                            </li>
+                        </ul><!-- .gnb end -->
+                    </div><!-- .nav_open end -->
+                </nav><!-- .nav end -->
+
+                <ul class="icon">
+                    <li><a href="#"><img src="img2/icon-01.png.png" alt=""></a></li>
+                    <li><a href="#"><img src="img2/icon-02.png" alt=""></a></li>
+                    <li><a href="#"><img src="img2/icon-03.png" alt=""></a></li>
+                </ul><!-- .icon end -->
+
+            </div><!-- .inner end -->
+        </header><!-- .header end -->
+    </div><!-- #wrap end -->
+</body>
+
+</html>
